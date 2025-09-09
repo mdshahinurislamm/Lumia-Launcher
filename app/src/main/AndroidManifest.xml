@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.example.lumialauncher">
 
-    <!-- Declare what apps we want visibility for -->
+    <!-- Allow querying launcher apps (Play-safe) -->
     <queries>
-        <!-- This allows querying all launchable apps -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
     </queries>
 
+    <uses-permission android:name="android.permission.READ_WALLPAPER_INTERNAL"
+        tools:ignore="ProtectedPermissions" />
+
     <application
+        android:theme="@style/Theme.LumiaLauncher"
         android:allowBackup="true"
         android:label="Lumia Launcher"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        android:supportsRtl="true">
         <activity android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
