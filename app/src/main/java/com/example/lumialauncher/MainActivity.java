@@ -104,7 +104,19 @@ public class MainActivity extends AppCompatActivity implements TileAdapter.Callb
             public int getSpanSize(int position) {
                 TileItem t = tileList.get(position);
                 // tile span for width = t.getSpanSize(); ensure not greater than SPAN_COUNT
+
+
+                // Example: every 5th item is 2x2
+                if (tileList.get(position).isBigTile()) {
+                    return 2;  // takes 2 columns
+                } else {
+                    return 1;  // normal size
+                }
+
+
+
                 return Math.min(t.getSpanSize(), SPAN_COUNT);
+
             }
         });
 
